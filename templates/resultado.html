@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado del examen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="etiqueta">RESULTADO DE LA EVALUACIÓN</div>
+        <h1>¡Examen terminado!</h1>
+        <p>Revisa tu calificación y las respuestas.</p>
+    </header>
+
+    <main class="contenedor">
+        <section class="tarjeta-resultado">
+            <p>Estudiante: <strong>{{ nombre }}</strong></p>
+            <div class="nota">{{ "%.1f"|format(calificacion) }} / 10</div>
+            <p>Respuestas correctas: <strong>{{ puntos }} de {{ total }}</strong></p>
+            {% if calificacion >= 6 %}
+                <p class="estado aprobado">¡Buen trabajo! Aprobaste el examen.</p>
+            {% else %}
+                <p class="estado reprobado">Sigue practicando. Puedes volver a intentarlo.</p>
+            {% endif %}
+        </section>
+
+        <h2 class="titulo-revision">Revisión de respuestas</h2>
+
+        {% for r in revision %}
+        <section class="pregunta revision">
+            <div class="pregunta-cabecera">
+                <span class="numero">Pregunta {{ loop.index }}</span>
+                <span class="tema">{{ r.tema }}</span>
+            </div>
+            <h2>{{ r.pregunta }}</h2>
+            <p><strong>Tu respuesta:</strong> {{ r.respuesta_usuario }}</p>
+            <p><strong>Respuesta correcta:</strong> {{ r.respuesta_correcta }}</p>
+            {% if r.correcta %}
+                <p class="estado aprobado">✓ Correcta</p>
+            {% else %}
+                <p class="estado reprobado">✗ Incorrecta</p>
+            {% endif %}
+            <p class="explicacion">{{ r.explicacion }}</p>
+        </section>
+        {% endfor %}
+
+        <a class="boton enlace" href="{{ url_for('inicio') }}">Volver a presentar el examen</a>
+    </main>
+    <footer>Gracias por realizar el examen.</footer>
+</body>
+</html>

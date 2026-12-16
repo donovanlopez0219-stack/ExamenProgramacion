@@ -1,0 +1,237 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f3fb;
+    color: #25243a;
+    line-height: 1.5;
+}
+
+.encabezado {
+    text-align: center;
+    padding: 42px 20px 65px;
+    color: white;
+    background: linear-gradient(120deg, #30206f, #6550c8, #1686a8);
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 6px 13px;
+    border: 1px solid #ffffff88;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.encabezado h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 8px;
+}
+
+.contenedor {
+    width: min(850px, 92%);
+    margin: -30px auto 35px;
+    position: relative;
+}
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.resumen div {
+    background: white;
+    padding: 17px 8px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px #2221;
+}
+
+.resumen strong, .resumen span {
+    display: block;
+}
+
+.resumen strong {
+    color: #604bc0;
+    font-size: 24px;
+}
+
+.resumen span {
+    color: #777;
+    font-size: 13px;
+}
+
+#formulario, .tarjeta-resultado {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #2221;
+}
+
+.campo-nombre {
+    margin-bottom: 25px;
+}
+
+.campo-nombre label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.campo-nombre input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5d3e5;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.pregunta {
+    border: 1px solid #e5e2f2;
+    border-left: 5px solid #7056ce;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    background: #fff;
+}
+
+.pregunta-cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.numero {
+    color: #604bc0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tema {
+    background: #eeeaff;
+    color: #5038a8;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pregunta h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #e6e4ee;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.opcion:hover {
+    background: #f0edff;
+    border-color: #8a75df;
+}
+
+.opcion input {
+    accent-color: #604bc0;
+    width: 17px;
+    height: 17px;
+}
+
+.opcion span {
+    font-weight: bold;
+    color: #604bc0;
+}
+
+.boton {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #604bc0, #2789b1);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton:hover {
+    filter: brightness(1.08);
+}
+
+.tarjeta-resultado {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.nota {
+    font-size: 48px;
+    font-weight: bold;
+    color: #604bc0;
+    margin: 12px;
+}
+
+.estado {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.aprobado {
+    color: #16834a;
+}
+
+.reprobado {
+    color: #d13d4b;
+}
+
+.titulo-revision {
+    margin: 20px 0;
+}
+
+.explicacion {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f2f0ff;
+    color: #51448c;
+}
+
+.enlace {
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 550px) {
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+    #formulario {
+        padding: 15px;
+    }
+    .pregunta {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de programación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="etiqueta">EVALUACIÓN DE INFORMÁTICA</div>
+        <h1>Examen de programación</h1>
+        <p>Contesta las preguntas de los ocho temas estudiados.</p>
+    </header>
+
+    <main class="contenedor">
+        <section class="resumen">
+            <div><strong>{{ preguntas|length }}</strong><span>Preguntas</span></div>
+            <div><strong>8</strong><span>Temas</span></div>
+            <div><strong>10</strong><span>Calificación máxima</span></div>
+        </section>
+
+        <form action="{{ url_for('calificar') }}" method="POST" id="formulario">
+            <div class="campo-nombre">
+                <label for="nombre">Nombre del estudiante</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
+            </div>
+
+            {% for p in preguntas %}
+            {% set numero = loop.index0 %}
+            <section class="pregunta">
+                <div class="pregunta-cabecera">
+                    <span class="numero">Pregunta {{ loop.index }}</span>
+                    <span class="tema">{{ p.tema }}</span>
+                </div>
+                <h2>{{ p.pregunta }}</h2>
+
+                <div class="opciones">
+                    {% for opcion in p.opciones %}
+                    <label class="opcion">
+                        <input type="radio" name="pregunta{{ numero }}" value="{{ loop.index0 }}" required>
+                        <span>{{ ["A", "B", "C", "D"][loop.index0] }}.</span>
+                        {{ opcion }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endfor %}
+
+            <button type="submit" class="boton">Terminar y calificar examen</button>
+        </form>
+    </main>
+
+    <footer>Proyecto elaborado con Python, Flask, HTML, CSS y Jinja2.</footer>
+</body>
+</html>
