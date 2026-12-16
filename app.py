@@ -2,10 +2,6 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-@app.route('/')
-def inicio():
-    return render_template('index.html')
-
 PREGUNTAS = [
     {
         "tema": "Canvas",
@@ -119,5 +115,5 @@ def calificar():
         calificacion=calificacion,
         revision=revision
     )
-if__name__=='__main__'
-app.run(debug=True)
+if __name__ =='__main__':
+    app.run(debug=True)
