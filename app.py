@@ -2,12 +2,9 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-@app.route( ' / ' )
+@app.route('/')
 def inicio():
     return render_template('index.html')
-
-if__name__== '-__main__' :
-    app.run(debug=True)
 
 PREGUNTAS = [
     {
@@ -122,3 +119,5 @@ def calificar():
         calificacion=calificacion,
         revision=revision
     )
+if__name__=='__main__'
+app.run(debug=True)
